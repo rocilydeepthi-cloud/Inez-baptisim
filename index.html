@@ -139,10 +139,10 @@ a:focus-visible,button:focus-visible,.env:focus-visible{outline:2px solid var(--
 /* envelope opening */
 .env{position:fixed;inset:0;z-index:20;cursor:pointer;overflow:hidden;background:#8fa383;transition:opacity 1.2s ease 2.6s,visibility 0s linear 3.8s}
 .stage{position:absolute;inset:0;perspective:1600px;transform-origin:50% 59%;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
-.eback,.eflap{position:absolute;inset:0;width:100%;height:100%}
+.eback,.eflap{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;-webkit-user-drag:none;user-select:none}
 .eflap{z-index:3;transform-origin:50% 0;transition:transform 1.1s cubic-bezier(.55,0,.3,1) .45s}
 .seal{position:absolute;left:50%;top:59%;width:min(40vw,180px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:6;transition:transform .5s ease-in,opacity .5s;animation:sealGlow 2.6s ease-in-out infinite}
-.seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 12px rgba(40,30,20,.35))}
+.seal img{position:absolute;left:-12.5%;top:-12.5%;width:125%;height:125%;display:block}
 @keyframes sealGlow{50%{transform:translate(-50%,-50%) scale(1.04)}}
 .from{position:absolute;left:0;right:0;bottom:9%;z-index:5;text-align:center;color:#f3efe2;text-shadow:0 1px 8px rgba(40,55,32,.45)}
 .from p{margin:0;font-style:italic;font-size:21px}
@@ -168,46 +168,11 @@ a:focus-visible,button:focus-visible,.env:focus-visible{outline:2px solid var(--
 <body class="locked">
 <div class="env" id="env" role="button" tabindex="0" aria-label="Tap to open the invitation">
  <div class="stage">
-  <svg class="eback" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <g id="vn" fill="none" stroke-linecap="round"><path d="M6 132C30 110 44 86 70 72S110 40 132 10"/><path d="M34 106c-6-10-2-18 8-20M52 88c10 2 16-4 14-14M76 66c-8-8-4-16 6-18M98 46c10 2 14-6 12-14M118 26c-8-6-6-14 2-16M22 118c10 4 16 0 18-10"/><circle cx="44" cy="82" r="3"/><circle cx="90" cy="56" r="3"/><circle cx="64" cy="100" r="2.4"/><circle cx="110" cy="40" r="2.4"/></g>
-      <pattern id="emb" width="140" height="140" patternUnits="userSpaceOnUse">
-        <use href="#vn" stroke="rgba(52,72,44,.32)" stroke-width="1.8" transform="translate(1.4 1.8)"/>
-        <use href="#vn" stroke="rgba(236,244,228,.5)" stroke-width="1.8"/>
-        <use href="#vn" stroke="rgba(52,72,44,.26)" stroke-width="1.6" transform="translate(141.4 1.8) scale(-1 1)"/>
-        <use href="#vn" stroke="rgba(236,244,228,.42)" stroke-width="1.6" transform="translate(140 0) scale(-1 1)"/>
-      </pattern>
-      <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7b99a"/><stop offset="1" stop-color="#8fa383"/></linearGradient>
-    </defs>
-    <rect width="1200" height="800" fill="url(#eg)"/>
-    <rect width="1200" height="800" fill="url(#emb)"/>
-    <path d="M0 0H1200L600 470Z" fill="#7d9272"/>
-    <g fill="none">
-      <path d="M30 0V800M1170 0V800" stroke="#c9a96a" stroke-width="40"/>
-      <path d="M30 0V800M1170 0V800" stroke="#b3c4a7" stroke-width="36"/>
-      <path d="M30 0V800M1170 0V800" stroke="url(#emb)" stroke-width="36"/>
-    </g>
-  </svg>
+  <img class="eback" src="env-back.jpg" alt="" aria-hidden="true">
   <div class="burst" id="burst"></div>
-  <svg class="eflap" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2c3a6"/><stop offset="1" stop-color="#9db08f"/></linearGradient></defs>
-    <path d="M-10 0H1210L600 470Z" fill="url(#fg)"/>
-    <path d="M-10 0H1210L600 470Z" fill="url(#emb)"/>
-    <path d="M-60 -10L600 490L1260 -10" fill="none" stroke="rgba(40,55,32,.28)" stroke-width="66" transform="translate(0 10)"/>
-    <path d="M-60 -24L600 476L1260 -24" fill="none" stroke="#c9a96a" stroke-width="62"/>
-    <path d="M-60 -24L600 476L1260 -24" fill="none" stroke="#bccbb0" stroke-width="56"/>
-    <path d="M-60 -24L600 476L1260 -24" fill="none" stroke="url(#emb)" stroke-width="56"/>
-  </svg>
+  <img class="eflap" src="env-flap.webp" alt="" aria-hidden="true">
  </div>
-  <div class="seal"><svg viewBox="0 0 200 200" aria-hidden="true">
-    <defs><radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f8c9a4"/><stop offset=".45" stop-color="#e2915f"/><stop offset="1" stop-color="#b9643c"/></radialGradient></defs>
-    <path d="M100 6C116 6 122 18 136 20S162 18 170 32 168 58 178 70 194 88 192 104 178 126 176 140 168 164 154 172 130 178 116 186 84 196 70 186 44 182 32 170 26 146 16 132 4 110 8 94 24 72 26 58 30 34 44 26 76 6 100 6Z" fill="url(#wax)"/>
-    <circle cx="100" cy="100" r="66" fill="none" stroke="#a9592f" stroke-width="2"/><circle cx="100" cy="100" r="60" fill="none" stroke="#fbd7bc" stroke-width="1" opacity=".7"/>
-    <text x="100" y="84" text-anchor="middle" font-family="Great Vibes,cursive" font-size="40" fill="#7a3a1c">Tap</text>
-    <text x="100" y="112" text-anchor="middle" font-family="Great Vibes,cursive" font-size="28" fill="#7a3a1c">to</text>
-    <text x="100" y="144" text-anchor="middle" font-family="Great Vibes,cursive" font-size="38" fill="#7a3a1c">open</text>
-    <path d="M84 46h32M84 158h32" stroke="#7a3a1c" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="46" r="3" fill="#7a3a1c"/><circle cx="100" cy="158" r="3" fill="#7a3a1c"/>
-  </svg></div>
+  <div class="seal"><img src="env-seal.webp" alt="" aria-hidden="true"></div>
   <div class="from"><p>You have received</p><b>a blessed invitation</b></div>
 </div>
 
