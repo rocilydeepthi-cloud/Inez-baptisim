@@ -21,8 +21,8 @@
 <meta name="twitter:image" content="https://rocilydeepthi-cloud.github.io/Inez-baptisim/og2.jpg">
 <link rel="image_src" href="https://rocilydeepthi-cloud.github.io/Inez-baptisim/og2.jpg">
 <meta name="theme-color" content="#f3d9c8">
-<meta name="color-scheme" content="only light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -33,9 +33,10 @@
    COLOUR dawn blue to blush peach, sage ink, warm gold; linen below; one fixed palette, its own world
    TYPE Cormorant Garamond (her name in large clear italic), Great Vibes for headings
    LAYOUT hero scene fills the first screen; sections follow in one centred column on linen */
-:root{color-scheme:only light;--linen:#f6efe6;--ink:#3c4a36;--sage:#5f7556;--peach:#d9977a;--gold:#b48f4f;--soft:#6e6a5e;--line:#dccfbb}
+:root{color-scheme:light dark;--linen:#f6efe6;--ink:#3c4a36;--sage:#5f7556;--peach:#d9977a;--gold:#b48f4f;--soft:#6e6a5e;--line:#dccfbb}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+@media (prefers-color-scheme:dark){html,body{background:#f6efe6;color:#3c4a36}}
 body{background:var(--linen);color:var(--ink);font:400 18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 body.locked{overflow:hidden;height:100svh}
 /* hero scene */
