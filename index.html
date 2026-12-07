@@ -76,7 +76,7 @@ body.locked{overflow:hidden;height:100svh}
 @keyframes twinkle{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:1;transform:translateY(-14px)}}
 .hero{position:relative;z-index:4;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 22vw 40px}
 .hero::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,760px);height:96%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,250,244,.5),rgba(255,250,244,.18) 60%,rgba(255,250,244,0));z-index:-1;top:74%;height:56%}
-.top{font-style:italic;font-size:22px;color:#5d5a50;margin:0}
+.top{font-style:italic;font-weight:600;font-size:clamp(27px,7.4vw,34px);line-height:1.2;color:#3c4a36;margin:0;text-wrap:balance}
 .portrait{position:relative;width:min(58vw,300px);aspect-ratio:520/786;margin:10px auto 0}
 .portrait::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,252,238,1),rgba(255,236,196,.65) 50%,rgba(255,236,196,0));z-index:0;animation:halo 4s ease-in-out infinite alternate}
 @keyframes halo{from{transform:scale(.96);opacity:.8}to{transform:scale(1.06);opacity:1}}
